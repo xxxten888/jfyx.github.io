@@ -1,0 +1,1248 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江飞易寻二手无人机平台 - 专业可靠的无人机交易网站</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0066cc',
+                        secondary: '#00aaff',
+                        dark: '#1a1a2e',
+                        light: '#f5f7fa',
+                        accent: '#00d4ff'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #0066cc 0%, #00aaff 100%);
+            }
+            .bg-gradient-dark {
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 102, 204, 0.1), 0 10px 10px -5px rgba(0, 102, 204, 0.04);
+            }
+            .filter-active {
+                @apply bg-primary text-white;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-paper-plane text-primary text-3xl"></i>
+                <span class="text-2xl font-bold text-primary">DroneMaster</span>
+            </div>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#" class="font-medium hover:text-primary transition-colors">首页</a>
+                <a href="#products" class="font-medium hover:text-primary transition-colors">无人机</a>
+                <a href="#ai-evaluation" class="font-medium hover:text-primary transition-colors">AI评估</a>
+                <a href="#inspection" class="font-medium hover:text-primary transition-colors">检测报告</a>
+                <a href="#about" class="font-medium hover:text-primary transition-colors">关于我们</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="hidden md:block px-4 py-2 bg-primary text-white rounded-md hover:bg-opacity-90 transition-colors">
+                    <i class="fa fa-search mr-2"></i>搜索
+                </button>
+                <button class="hidden md:block px-4 py-2 border border-primary text-primary rounded-md hover:bg-primary hover:text-white transition-colors">
+                    <i class="fa fa-user mr-2"></i>登录
+                </button>
+                <!-- 移动端菜单按钮 -->
+                <button class="md:hidden text-primary text-2xl" id="mobile-menu-button">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- 移动端导航菜单 -->
+        <div class="md:hidden hidden bg-white border-t" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#" class="py-2 font-medium hover:text-primary transition-colors">首页</a>
+                <a href="#products" class="py-2 font-medium hover:text-primary transition-colors">无人机</a>
+                <a href="#ai-evaluation" class="py-2 font-medium hover:text-primary transition-colors">AI评估</a>
+                <a href="#inspection" class="py-2 font-medium hover:text-primary transition-colors">检测报告</a>
+                <a href="#about" class="py-2 font-medium hover:text-primary transition-colors">关于我们</a>
+                <div class="flex space-x-4 py-2">
+                    <button class="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-opacity-90 transition-colors">
+                        <i class="fa fa-search mr-2"></i>搜索
+                    </button>
+                    <button class="flex-1 px-4 py-2 border border-primary text-primary rounded-md hover:bg-primary hover:text-white transition-colors">
+                        <i class="fa fa-user mr-2"></i>登录
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域/Banner -->
+    <section class="relative overflow-hidden bg-gradient-blue text-white">
+        <div class="container mx-auto px-4 py-16 md:py-24 relative z-10">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-6">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-shadow-lg">
+                        专业二手无人机交易平台
+                    </h1>
+                    <p class="text-xl md:text-2xl opacity-90">
+                        每一架无人机都经过严格检测，品质保证，价格透明
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#products" class="px-6 py-3 bg-white text-primary font-medium rounded-md hover:bg-opacity-90 transition-colors shadow-lg">
+                            浏览无人机
+                        </a>
+                        <a href="#ai-evaluation" class="px-6 py-3 bg-transparent border-2 border-white font-medium rounded-md hover:bg-white hover:text-primary transition-colors">
+                            AI价格评估
+                        </a>
+                    </div>
+                    <div class="flex items-center space-x-6 pt-4">
+                        <div class="flex -space-x-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-300 border-2 border-white overflow-hidden">
+                                <img src="https://p3-doubao-search-sign.byteimg.com/labis/3e150afeeaba170e9926c97d2414f630~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=BcehJE8yBE4Vc4mWeUAMS%2FfmrsM%3D" alt="用户头像" class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-blue-300 border-2 border-white overflow-hidden">
+                                <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/33710330b63f4e3b9cd4f398d9f0b570~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=nhZJy3TiGzfKQDsW6lPQNwtEbCM%3D" alt="用户头像" class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-blue-300 border-2 border-white overflow-hidden">
+                                <img src="https://p26-doubao-search-sign.byteimg.com/labis/1e1c15f827eed1aa59b64ef1e8cab46a~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=ZMNvA6By5nUYwggNiWlhSZ4PERE%3D" alt="用户头像" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center">
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star-half-o text-yellow-400"></i>
+                                <span class="ml-2 font-medium">4.8/5</span>
+                            </div>
+                            <p class="text-sm opacity-80">来自2000+满意客户</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block relative">
+                    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/5ae46f3d876d47229f17db01f402183c~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260429130550565A77D36B06F7956CFC&amp;rrcfp=f06b921b&amp;x-expires=1780031203&amp;x-signature=bar9AQXtYKBjuXemzXkT65zCuoA%3D" alt="无人机系列" class="w-full h-auto rounded-lg shadow-2xl animate-float">
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-full opacity-50 blur-xl"></div>
+                    <div class="absolute -top-4 -left-4 w-32 h-32 bg-primary rounded-full opacity-50 blur-xl"></div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 z-0"></div>
+        <div class="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-light to-transparent"></div>
+    </section>
+
+    <!-- 服务特点 -->
+    <section class="py-12 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-check-circle text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">专业检测</h3>
+                    <p class="text-gray-600">每台无人机都经过专业技师全面检测，确保性能良好，安全可靠</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-shield text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">品质保证</h3>
+                    <p class="text-gray-600">提供30天质保服务，7天无理由退换，让您购买无忧</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-line-chart text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">AI智能评估</h3>
+                    <p class="text-gray-600">基于大数据的AI价格评估系统，为您提供公平透明的价格参考</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品分类与筛选 -->
+    <section id="products" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">精选二手无人机</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">我们提供多种类型的二手无人机，包括专业航拍、农业植保、测绘等，每一台都经过严格检测</p>
+            </div>
+
+            <!-- 分类标签 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="category-btn filter-active px-4 py-2 rounded-full text-sm font-medium transition-colors" data-category="all">
+                    全部
+                </button>
+                <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-sm font-medium transition-colors" data-category="aerial">
+                    航拍无人机
+                </button>
+                <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-sm font-medium transition-colors" data-category="agriculture">
+                    农业植保
+                </button>
+                <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-sm font-medium transition-colors" data-category="professional">
+                    专业级
+                </button>
+                <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-sm font-medium transition-colors" data-category="entry">
+                    入门级
+                </button>
+            </div>
+
+            <!-- 筛选系统 -->
+            <div class="bg-gray-50 p-4 rounded-lg mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">品牌</label>
+                        <select class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary" id="brand-filter">
+                            <option value="all">全部品牌</option>
+                            <option value="dji">DJI 大疆</option>
+                            <option value="parrot">Parrot</option>
+                            <option value="autel">Autel</option>
+                            <option value="yuneec">Yuneec</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">价格范围</label>
+                        <select class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary" id="price-filter">
+                            <option value="all">全部价格</option>
+                            <option value="0-2000">0-2000元</option>
+                            <option value="2000-5000">2000-5000元</option>
+                            <option value="5000-10000">5000-10000元</option>
+                            <option value="10000+">10000元以上</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">使用时长</label>
+                        <select class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary" id="hours-filter">
+                            <option value="all">全部时长</option>
+                            <option value="0-20">0-20小时</option>
+                            <option value="20-50">20-50小时</option>
+                            <option value="50-100">50-100小时</option>
+                            <option value="100+">100小时以上</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">发布时间</label>
+                        <select class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary" id="time-filter">
+                            <option value="all">全部时间</option>
+                            <option value="1week">一周内</option>
+                            <option value="1month">一个月内</option>
+                            <option value="3months">三个月内</option>
+                            <option value="6months">半年内</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品列表 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="product-list">
+                <!-- 产品卡片1 -->
+                <div class="product-card card-hover bg-white rounded-lg overflow-hidden shadow-md border border-gray-100" data-category="aerial" data-brand="dji" data-price="4500" data-hours="35" data-time="15">
+                    <div class="relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/33710330b63f4e3b9cd4f398d9f0b570~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=nhZJy3TiGzfKQDsW6lPQNwtEbCM%3D" alt="DJI Mavic 3" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">95新</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">DJI Mavic 3</h3>
+                            <span class="text-primary font-bold">¥4,500</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">专业航拍无人机，哈苏镜头，4K视频</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <div>
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>35小时</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-calendar mr-1"></i>
+                                <span>15天前</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>北京</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-primary text-white rounded hover:bg-opacity-90 transition-colors text-sm">
+                                查看详情
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded hover:border-primary hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品卡片2 -->
+                <div class="product-card card-hover bg-white rounded-lg overflow-hidden shadow-md border border-gray-100" data-category="entry" data-brand="dji" data-price="1800" data-hours="42" data-time="25">
+                    <div class="relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/image/672adf89b466ff0676737969e18d54ba~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=YfM8hVHyvlwYK2d43Q1Ad8mvgKM%3D" alt="DJI Mini 1" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded">9成新</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">DJI Mini 1</h3>
+                            <span class="text-primary font-bold">¥1,800</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">入门级无人机，轻巧便携，高清航拍</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <div>
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>42小时</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-calendar mr-1"></i>
+                                <span>25天前</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>上海</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-primary text-white rounded hover:bg-opacity-90 transition-colors text-sm">
+                                查看详情
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded hover:border-primary hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品卡片3 -->
+                <div class="product-card card-hover bg-white rounded-lg overflow-hidden shadow-md border border-gray-100" data-category="agriculture" data-brand="dji" data-price="12000" data-hours="85" data-time="45">
+                    <div class="relative">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_d81a1346f037560e411a105e180372f9_sx_569505_www800-800~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=HExnjl6DuYl3ZOMka7jpQ5aqCPQ%3D" alt="农业植保无人机" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-yellow-500 text-white text-xs px-2 py-1 rounded">85新</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">农业植保无人机</h3>
+                            <span class="text-primary font-bold">¥12,000</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">大型载重，高续航，农药喷洒专用</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <div>
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>85小时</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-calendar mr-1"></i>
+                                <span>45天前</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>山东</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-primary text-white rounded hover:bg-opacity-90 transition-colors text-sm">
+                                查看详情
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded hover:border-primary hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品卡片4 -->
+                <div class="product-card card-hover bg-white rounded-lg overflow-hidden shadow-md border border-gray-100" data-category="professional" data-brand="dji" data-price="8500" data-hours="22" data-time="10">
+                    <div class="relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/195573ea777138217eb422f641451f97~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=8Qqz%2F8M3wAkLWJr6E1oM3UCeET0%3D" alt="DJI FPV" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">98新</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">DJI FPV</h3>
+                            <span class="text-primary font-bold">¥8,500</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">第一人称视角无人机，沉浸式飞行体验</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <div>
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>22小时</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-calendar mr-1"></i>
+                                <span>10天前</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>广州</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-primary text-white rounded hover:bg-opacity-90 transition-colors text-sm">
+                                查看详情
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded hover:border-primary hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品卡片5 -->
+                <div class="product-card card-hover bg-white rounded-lg overflow-hidden shadow-md border border-gray-100" data-category="aerial" data-brand="dji" data-price="3200" data-hours="56" data-time="30">
+                    <div class="relative">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/7d1f431578c08b07f41370f94a55d7fb~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=y3pBHvM4jySD9TA02poaUlMgQJM%3D" alt="DJI Mavic Air 2" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded">9成新</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">DJI Mavic Air 2</h3>
+                            <span class="text-primary font-bold">¥3,200</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">4K高清航拍，智能跟随，折叠便携</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <div>
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>56小时</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-calendar mr-1"></i>
+                                <span>30天前</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>深圳</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-primary text-white rounded hover:bg-opacity-90 transition-colors text-sm">
+                                查看详情
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded hover:border-primary hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品卡片6 -->
+                <div class="product-card card-hover bg-white rounded-lg overflow-hidden shadow-md border border-gray-100" data-category="agriculture" data-brand="autel" data-price="9500" data-hours="68" data-time="50">
+                    <div class="relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/image/593fd6eac9e074fee42116a7dfef3659~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=4k8w8iYJ9IpghQ5SGAiXRMJpRoo%3D" alt="农业植保无人机" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-yellow-500 text-white text-xs px-2 py-1 rounded">85新</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">Autel 农业无人机</h3>
+                            <span class="text-primary font-bold">¥9,500</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">智能喷洒系统，大容量药箱，长续航</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <div>
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>68小时</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-calendar mr-1"></i>
+                                <span>50天前</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>河南</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-primary text-white rounded hover:bg-opacity-90 transition-colors text-sm">
+                                查看详情
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded hover:border-primary hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品卡片7 -->
+                <div class="product-card card-hover bg-white rounded-lg overflow-hidden shadow-md border border-gray-100" data-category="entry" data-brand="parrot" data-price="1200" data-hours="38" data-time="20">
+                    <div class="relative">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/1e1c15f827eed1aa59b64ef1e8cab46a~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=ZMNvA6By5nUYwggNiWlhSZ4PERE%3D" alt="Parrot Anafi" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded">9成新</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">Parrot Anafi</h3>
+                            <span class="text-primary font-bold">¥1,200</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">轻便折叠设计，4K HDR视频，适合入门</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <div>
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>38小时</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-calendar mr-1"></i>
+                                <span>20天前</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>成都</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-primary text-white rounded hover:bg-opacity-90 transition-colors text-sm">
+                                查看详情
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded hover:border-primary hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品卡片8 -->
+                <div class="product-card card-hover bg-white rounded-lg overflow-hidden shadow-md border border-gray-100" data-category="professional" data-brand="yuneec" data-price="15000" data-hours="45" data-time="60">
+                    <div class="relative">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/e97491d45451fa767d06e00bf0d67214~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1792991163&amp;x-signature=iG1oXDTThkdgJLIvrHtgYg0f%2B4w%3D" alt="Yuneec H520" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">95新</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">Yuneec H520</h3>
+                            <span class="text-primary font-bold">¥15,000</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">专业级六轴无人机，工业应用，热成像</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <div>
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>45小时</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-calendar mr-1"></i>
+                                <span>60天前</span>
+                            </div>
+                            <div>
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>武汉</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-primary text-white rounded hover:bg-opacity-90 transition-colors text-sm">
+                                查看详情
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded hover:border-primary hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 加载更多按钮 -->
+            <div class="text-center mt-10">
+                <button class="px-6 py-3 border border-primary text-primary rounded-md hover:bg-primary hover:text-white transition-colors">
+                    加载更多
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI价格评估系统 -->
+    <section id="ai-evaluation" class="py-16 bg-gradient-dark text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">AI智能价格评估</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">输入您的无人机信息，我们的AI系统将为您提供公平、准确的市场价格评估</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-6">无人机信息</h3>
+                    <form id="evaluation-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">品牌</label>
+                            <select class="w-full p-2 bg-white/20 border border-white/30 rounded text-white focus:ring-2 focus:ring-secondary focus:border-secondary" id="eval-brand">
+                                <option value="">请选择品牌</option>
+                                <option value="dji">DJI 大疆</option>
+                                <option value="parrot">Parrot</option>
+                                <option value="autel">Autel</option>
+                                <option value="yuneec">Yuneec</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">型号</label>
+                            <input type="text" class="w-full p-2 bg-white/20 border border-white/30 rounded text-white focus:ring-2 focus:ring-secondary focus:border-secondary" placeholder="例如：Mavic 3, Mini 2">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">购买时间</label>
+                            <input type="date" class="w-full p-2 bg-white/20 border border-white/30 rounded text-white focus:ring-2 focus:ring-secondary focus:border-secondary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">飞行时长（小时）</label>
+                            <input type="number" class="w-full p-2 bg-white/20 border border-white/30 rounded text-white focus:ring-2 focus:ring-secondary focus:border-secondary" placeholder="例如：35">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">外观状况</label>
+                            <select class="w-full p-2 bg-white/20 border border-white/30 rounded text-white focus:ring-2 focus:ring-secondary focus:border-secondary">
+                                <option value="">请选择状况</option>
+                                <option value="excellent">极佳（95-99新）</option>
+                                <option value="good">良好（90-95新）</option>
+                                <option value="fair">一般（80-90新）</option>
+                                <option value="poor">较差（80新以下）</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">配件完整性</label>
+                            <div class="flex space-x-4">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2">
+                                    <span>遥控器</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2">
+                                    <span>电池</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2">
+                                    <span>充电器</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">是否有维修记录</label>
+                            <div class="flex space-x-4">
+                                <label class="flex items-center">
+                                    <input type="radio" name="repair" class="mr-2">
+                                    <span>是</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="repair" class="mr-2">
+                                    <span>否</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="button" id="evaluate-btn" class="w-full py-3 bg-secondary text-white rounded-md hover:bg-opacity-90 transition-colors">
+                            开始评估
+                        </button>
+                    </form>
+                </div>
+
+                <div class="hidden md:block relative">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/a14f818b284a4585a8ae4636eee88a41~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260429130550565A77D36B06F7956CFC&amp;rrcfp=f06b921b&amp;x-expires=1780031207&amp;x-signature=tqBunjBrSjFPrCTns30sbkLJhc0%3D" alt="AI评估系统" class="w-full h-auto rounded-lg shadow-2xl">
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-full opacity-50 blur-xl"></div>
+                    <div class="absolute -top-4 -left-4 w-32 h-32 bg-primary rounded-full opacity-50 blur-xl"></div>
+                </div>
+            </div>
+
+            <!-- 评估结果弹窗 -->
+            <div id="evaluation-result" class="fixed inset-0 flex items-center justify-center z-50 hidden">
+                <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+                <div class="bg-white text-dark p-6 rounded-lg max-w-md w-full relative z-10">
+                    <button id="close-result" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                    <h3 class="text-2xl font-bold text-center mb-4">评估结果</h3>
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600">建议售价区间</span>
+                            <span class="text-2xl font-bold text-primary">¥3,200 - ¥3,800</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-primary h-2.5 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between">
+                            <span>市场均价</span>
+                            <span class="font-medium">¥3,500</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>最高价</span>
+                            <span class="font-medium">¥4,200</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>最低价</span>
+                            <span class="font-medium">¥2,800</span>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button class="px-6 py-2 bg-primary text-white rounded-md hover:bg-opacity-90 transition-colors">
+                            立即出售
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业检测报告 -->
+    <section id="inspection" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">专业检测报告</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">每台无人机上架前都经过我们专业技师的全面检测，确保您购买的产品安全可靠</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="order-2 md:order-1">
+                    <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/4a13b6bda94f43d7afc5d882c5a718d8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=2026042913122504B6BCB3CA5451147EB7&amp;rrcfp=03245832&amp;x-expires=1778044350&amp;x-signature=uHS3nOfywr2z6WK1DWe6740onGk%3D" alt="专业检测" class="w-full h-auto rounded-lg shadow-xl">
+                </div>
+                <div class="order-1 md:order-2 space-y-6">
+                    <h3 class="text-2xl font-bold">60项全面检测</h3>
+                    <p class="text-gray-600">我们的专业技师团队对每台无人机进行12项全面检测，包括飞行性能、电池健康、电机状态、相机功能等关键指标，确保您购买的无人机处于最佳状态。</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3 mt-1">
+                                <i class="fa fa-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">飞行性能测试</h4>
+                                <p class="text-gray-600 text-sm">测试无人机的稳定性、操控性、最大速度和加速度</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3 mt-1">
+                                <i class="fa fa-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">电池健康检测</h4>
+                                <p class="text-gray-600 text-sm">评估电池循环次数、容量衰减和充电性能</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3 mt-1">
+                                <i class="fa fa-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">电机状态检查</h4>
+                                <p class="text-gray-600 text-sm">检查电机运行状态、噪音水平和温度表现</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3 mt-1">
+                                <i class="fa fa-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">相机功能测试</h4>
+                                <p class="text-gray-600 text-sm">测试相机分辨率、视频质量、对焦和防抖功能</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="px-6 py-3 bg-primary text-white rounded-md hover:bg-opacity-90 transition-colors">
+                        查看完整检测流程
+                    </button>
+                </div>
+            </div>
+
+            <!-- 检测报告示例 -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-center mb-8">检测报告示例</h3>
+                <div class="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                    <div class="bg-primary text-white p-4">
+                        <h4 class="text-xl font-bold">DJI Mavic 3 检测报告</h4>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <div class="mb-6">
+                                    <h5 class="font-bold mb-2">基本信息</h5>
+                                    <table class="w-full text-sm">
+                                        <tbody>
+                                            <tr class="border-b">
+                                                <td class="py-2 text-gray-600">序列号</td>
+                                                <td class="py-2 font-medium">MAV3-12345678</td>
+                                            </tr>
+                                            <tr class="border-b">
+                                                <td class="py-2 text-gray-600">购买日期</td>
+                                                <td class="py-2 font-medium">2023-05-15</td>
+                                            </tr>
+                                            <tr class="border-b">
+                                                <td class="py-2 text-gray-600">飞行时长</td>
+                                                <td class="py-2 font-medium">35.6小时</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 text-gray-600">检测日期</td>
+                                                <td class="py-2 font-medium">2023-07-10</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold mb-2">检测项目</h5>
+                                    <div class="space-y-2">
+                                        <div class="flex items-center">
+                                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                            <span>外观检查</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                            <span>电池健康</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                            <span>电机性能</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                            <span>飞行控制系统</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                            <span>相机功能</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                            <span>遥控器</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                            <span>GPS信号</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                            <span>避障系统</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h5 class="font-bold mb-2">性能数据</h5>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span>电池健康度</span>
+                                            <span>87%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 87%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span>电机性能</span>
+                                            <span>92%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span>相机对焦精度</span>
+                                            <span>95%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span>GPS信号强度</span>
+                                            <span>90%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-6">
+                                    <h5 class="font-bold mb-2">检测结论</h5>
+                                    <p class="text-gray-600 text-sm">该无人机整体状况良好，各项功能正常，电池健康度良好，适合继续使用。建议定期进行维护保养，特别是在恶劣环境下飞行后。</p>
+                                </div>
+                                
+                                <div class="mt-6 text-right">
+                                    <span class="text-sm text-gray-500">检测技师：刘工</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">关于我们</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">我们是专业的二手无人机交易平台，致力于为无人机爱好者提供高品质、可信赖的二手无人机交易服务</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-shield text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">品质保证</h3>
+                    <p class="text-gray-600">每台无人机都经过严格检测，确保品质和性能，让您购买无忧</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-users text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">专业团队</h3>
+                    <p class="text-gray-600">我们拥有专业的技术团队和客服团队，为您提供全方位的支持和服务</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-handshake-o text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">诚信交易</h3>
+                    <p class="text-gray-600">透明的价格体系和详细的产品信息，确保每一笔交易都公平公正</p>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-white p-8 rounded-lg shadow-md">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">联系我们</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-map-marker text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">地址</h4>
+                                    <p class="text-gray-600">江西省南昌市卧龙路269号</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-phone text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">电话</h4>
+                                    <p class="text-gray-600">18579113139</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-envelope text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">邮箱</h4>
+                                    <p class="text-gray-600">2335361463@qq.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-weixin"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-weibo"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-qq"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">留言咨询</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <input type="text" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary" placeholder="您的姓名">
+                            </div>
+                            <div>
+                                <input type="email" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary" placeholder="您的邮箱">
+                            </div>
+                            <div>
+                                <textarea class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary" rows="4" placeholder="您的留言"></textarea>
+                            </div>
+                            <button type="button" class="px-6 py-2 bg-primary text-white rounded-md hover:bg-opacity-90 transition-colors">
+                                提交留言
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-paper-plane text-secondary text-3xl"></i>
+                        <span class="text-2xl font-bold">DroneMaster</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">专业二手无人机交易平台，品质保证，价格透明</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-qq text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white transition-colors">无人机</a></li>
+                        <li><a href="#ai-evaluation" class="text-gray-400 hover:text-white transition-colors">AI评估</a></li>
+                        <li><a href="#inspection" class="text-gray-400 hover:text-white transition-colors">检测报告</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">关于我们</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">无人机分类</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">航拍无人机</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">农业植保</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">专业级</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">入门级</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FPV无人机</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">客户服务</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">购买指南</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">售后服务</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">隐私政策</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">用户协议</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 DroneMaster 二手无人机交易平台. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 分类标签切换
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 移除所有按钮的活跃状态
+                categoryBtns.forEach(b => {
+                    b.classList.remove('filter-active');
+                    b.classList.add('bg-gray-100');
+                });
+                
+                // 添加当前按钮的活跃状态
+                this.classList.add('filter-active');
+                this.classList.remove('bg-gray-100');
+                
+                // 获取选中的分类
+                const selectedCategory = this.getAttribute('data-category');
+                
+                // 筛选产品
+                filterProducts();
+            });
+        });
+
+        // 筛选系统
+        const brandFilter = document.getElementById('brand-filter');
+        const priceFilter = document.getElementById('price-filter');
+        const hoursFilter = document.getElementById('hours-filter');
+        const timeFilter = document.getElementById('time-filter');
+
+        brandFilter.addEventListener('change', filterProducts);
+        priceFilter.addEventListener('change', filterProducts);
+        hoursFilter.addEventListener('change', filterProducts);
+        timeFilter.addEventListener('change', filterProducts);
+
+        function filterProducts() {
+            const selectedCategory = document.querySelector('.category-btn.filter-active').getAttribute('data-category');
+            const selectedBrand = brandFilter.value;
+            const selectedPrice = priceFilter.value;
+            const selectedHours = hoursFilter.value;
+            const selectedTime = timeFilter.value;
+            
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const cardBrand = card.getAttribute('data-brand');
+                const cardPrice = parseInt(card.getAttribute('data-price'));
+                const cardHours = parseInt(card.getAttribute('data-hours'));
+                const cardTime = parseInt(card.getAttribute('data-time'));
+                
+                let showCard = true;
+                
+                // 分类筛选
+                if (selectedCategory !== 'all' && cardCategory !== selectedCategory) {
+                    showCard = false;
+                }
+                
+                // 品牌筛选
+                if (selectedBrand !== 'all' && cardBrand !== selectedBrand) {
+                    showCard = false;
+                }
+                
+                // 价格筛选
+                if (selectedPrice !== 'all') {
+                    const [minPrice, maxPrice] = selectedPrice.split('-').map(Number);
+                    if (maxPrice) {
+                        if (cardPrice < minPrice || cardPrice > maxPrice) {
+                            showCard = false;
+                        }
+                    } else {
+                        if (cardPrice < minPrice) {
+                            showCard = false;
+                        }
+                    }
+                }
+                
+                // 时长筛选
+                if (selectedHours !== 'all') {
+                    const [minHours, maxHours] = selectedHours.split('-').map(Number);
+                    if (maxHours) {
+                        if (cardHours < minHours || cardHours > maxHours) {
+                            showCard = false;
+                        }
+                    } else {
+                        if (cardHours < minHours) {
+                            showCard = false;
+                        }
+                    }
+                }
+                
+                // 时间筛选
+                if (selectedTime !== 'all') {
+                    const [minTime, maxTime] = selectedTime.split('-').map(Number);
+                    if (maxTime) {
+                        if (cardTime < minTime || cardTime > maxTime) {
+                            showCard = false;
+                        }
+                    } else {
+                        if (cardTime < minTime) {
+                            showCard = false;
+                        }
+                    }
+                }
+                
+                // 显示或隐藏卡片
+                if (showCard) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // AI评估系统
+        document.getElementById('evaluate-btn').addEventListener('click', function() {
+            document.getElementById('evaluation-result').classList.remove('hidden');
+        });
+
+        document.getElementById('close-result').addEventListener('click', function() {
+            document.getElementById('evaluation-result').classList.add('hidden');
+        });
+
+        // 点击结果弹窗外部关闭
+        document.getElementById('evaluation-result').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+
+        // 产品详情按钮点击事件
+        const detailButtons = document.querySelectorAll('.product-card button:first-of-type');
+        detailButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                alert('产品详情页面正在开发中，敬请期待！');
+            });
+        });
+
+        // 收藏按钮点击事件
+        const favoriteButtons = document.querySelectorAll('.product-card button:last-of-type');
+        favoriteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fa-heart-o')) {
+                    icon.classList.remove('fa-heart-o');
+                    icon.classList.add('fa-heart');
+                    this.classList.add('text-red-500');
+                } else {
+                    icon.classList.remove('fa-heart');
+                    icon.classList.add('fa-heart-o');
+                    this.classList.remove('text-red-500');
+                }
+            });
+        });
+
+        // 页面滚动平滑效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 如果是移动端，点击后关闭菜单
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+
+</body></html>
